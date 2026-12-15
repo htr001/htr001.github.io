@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tianrong Huang — Student &amp; Agentic AI Learner</title>
+  <meta name="description" content="Personal homepage of Tianrong Huang, a computer science student learning to build agentic AI products." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111827'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='%2367e8f9' text-anchor='middle'%3ETH%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: rgba(255, 255, 255, 0.045);
+      --stroke: rgba(255, 255, 255, 0.1);
+      --text: #e8ecf8;
+      --muted: #9aa6c4;
+      --accent: #67e8f9;
+      --accent-2: #a78bfa;
+      --max: 980px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "SF Pro Text", -apple-system, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(900px 500px at 12% -10%, rgba(103, 232, 249, 0.16), transparent 60%),
+        radial-gradient(800px 500px at 90% 0%, rgba(167, 139, 250, 0.16), transparent 55%),
+        var(--bg);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .wrap {
+      width: min(var(--max), calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 72px 0 44px;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .avatar {
+      width: 116px;
+      height: 116px;
+      border-radius: 28px;
+      flex: 0 0 auto;
+      background: linear-gradient(145deg, rgba(103, 232, 249, 0.25), rgba(167, 139, 250, 0.25));
+      border: 1px solid var(--stroke);
+      display: grid;
+      place-items: center;
+      font-size: 40px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--text);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .intro { flex: 1 1 320px; }
+
+    .eyebrow {
+      font-size: 13px;
+      letter-spacing: 2.4px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 10px;
+    }
+
+    h1 {
+      font-size: clamp(34px, 5vw, 52px);
+      line-height: 1.1;
+      margin: 0 0 12px;
+      letter-spacing: -1px;
+    }
+
+    .lede {
+      margin: 0;
+      color: var(--muted);
+      font-size: 18px;
+      max-width: 560px;
+    }
+
+    .actions { margin-top: 22px; display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--stroke);
+      color: var(--text);
+      background: var(--panel);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover { text-decoration: none; transform: translateY(-1px); border-color: rgba(255, 255, 255, 0.28); }
+
+    .btn.primary {
+      background: linear-gradient(120deg, var(--accent), var(--accent-2));
+      color: #0b1020;
+      border-color: transparent;
+    }
+
+    main { padding-bottom: 80px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--stroke);
+      border-radius: 18px;
+      padding: 24px 24px 22px;
+      backdrop-filter: blur(6px);
+    }
+
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .card p { margin: 0; }
+    .card p + p { margin-top: 10px; }
+
+    .span-2 { grid-column: 1 / -1; }
+
+    /* ---------- projects ---------- */
+    .project-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .project-head h3 {
+      margin: 0;
+      font-size: 22px;
+      letter-spacing: -0.4px;
+    }
+
+    .project-kicker {
+      font-size: 12px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      margin: 0 0 6px;
+    }
+
+    .project-meta {
+      font-size: 13px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .project-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .project-links .btn { padding: 8px 16px; font-size: 13px; }
+
+    .pending {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: var(--muted);
+      border: 1px dashed rgba(255, 255, 255, 0.22);
+    }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+
+    .chip {
+      font-size: 13px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--stroke);
+      background: rgba(255, 255, 255, 0.03);
+      color: #d5dcf0;
+    }
+
+    .list { margin: 0; padding: 0; list-style: none; }
+    .list li {
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 15px;
+    }
+    .list li:last-child { border-bottom: 0; padding-bottom: 0; }
+    .list .when { color: var(--muted); font-size: 13px; white-space: nowrap; }
+
+    footer {
+      border-top: 1px solid var(--stroke);
+      padding: 26px 0 40px;
+      color: var(--muted);
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 720px) {
+      header { padding-top: 48px; }
+      .grid { grid-template-columns: 1fr; }
+      .avatar { width: 88px; height: 88px; border-radius: 22px; font-size: 30px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="avatar" aria-hidden="true">TH</div>
+      <div class="intro">
+        <p class="eyebrow">Personal homepage</p>
+        <h1>Tianrong Huang</h1>
+        <p class="lede">
+          A computer science student at GBU. I am learning how to build agentic AI
+          products, and I like turning small ideas into working pages, tools and
+          experiments.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">See my projects</a>
+          <a class="btn" href="https://github.com/htr001">GitHub</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="grid">
+        <section class="card span-2" id="about">
+          <h2>About</h2>
+          <p>
+            Hello! I am Tianrong. I am studying computer science and currently taking a
+            course on building agentic AI products with vibe coding. I enjoy the part
+            where an idea becomes a real file, a real commit and a real website that
+            other people can open.
+          </p>
+          <p>
+            This page is my GitHub Pages site: a place to practise publishing, keep a few
+            notes, and show the projects I build on my own and with a team.
+          </p>
+        </section>
+
+        <section class="card span-2" id="projects">
+          <h2>Projects</h2>
+
+          <div class="project-list">
+            <article style="margin-top:6px">
+              <p class="project-kicker">Personal project</p>
+              <div class="project-head">
+                <h3>Lab Study Agent</h3>
+                <span class="project-meta">Python · OpenAI-compatible API · 2026</span>
+              </div>
+              <p>
+                A small AI assistant for our campus lab. It decides which of three local lab
+                records a question needs, reads only that record, and answers from it instead
+                of guessing — so "where is the lab" and "is the loan desk still open at 14:55"
+                get real answers. It also saves reminders you confirm, and keeps them after a
+                restart. The app needs a local Python backend and a private API key, so the
+                demo below is a walkthrough of the screens and the code path.
+              </p>
+              <div class="chips">
+                <span class="chip">Python</span>
+                <span class="chip">LLM routing</span>
+                <span class="chip">Local web UI</span>
+                <span class="chip">No secrets in the repo</span>
+              </div>
+              <div class="project-links">
+                <a class="btn primary" href="https://github.com/htr001/lab-study-agent">Source</a>
+                <a class="btn" href="https://htr001.github.io/lab-study-agent/">Demo walkthrough</a>
+              </div>
+            </article>
+
+            <!-- TEAM PROJECT: when you have the group release URL, replace the
+                 placeholder <span class="pending"> below with:
+                 <span class="project-meta">Team project · Fall 2026</span>
+                 and turn the "Release link coming soon" chip into
+                 <a class="btn primary" href="GROUP_RELEASE_URL">Group release</a>.
+                 Also write one or two sentences about your own contribution. -->
+            <article style="margin-top:26px;padding-top:24px;border-top:1px solid rgba(255,255,255,0.08)">
+              <p class="project-kicker">Team project</p>
+              <div class="project-head">
+                <h3>Fall 2026 group project</h3>
+                <span class="project-meta">Team · Fall 2026</span>
+              </div>
+              <p>
+                A project built with my assigned team in GBU-GEC019F, Fall 2026 Class. This
+                entry will link to the group's shared release together with a short note on
+                what I contributed.
+              </p>
+              <div class="chips">
+                <span class="chip">Team collaboration</span>
+                <span class="chip">Shared release</span>
+              </div>
+              <div class="project-links">
+                <span class="pending">Group release link coming soon</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>What I am learning now</h2>
+          <p>
+            Git and GitHub: commits, pushes and pulls. How an agent loop works: model
+            reasoning, tool calls, observations, and repeating until the task is done.
+          </p>
+          <div class="chips">
+            <span class="chip">Git</span>
+            <span class="chip">GitHub Pages</span>
+            <span class="chip">LLM agents</span>
+            <span class="chip">Prompting</span>
+            <span class="chip">Web basics</span>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Interests</h2>
+          <ul class="list">
+            <li><span>Agentic AI and tool use</span><span class="when">Main focus</span></li>
+            <li><span>Small web tools</span><span class="when">Side projects</span></li>
+            <li><span>Clean notes and documentation</span><span class="when">Always</span></li>
+            <li><span>Learning by building</span><span class="when">Daily</span></li>
+          </ul>
+        </section>
+
+        <section class="card span-2">
+          <h2>Contact</h2>
+          <p>
+            The best way to reach me is through my GitHub profile:
+            <a href="https://github.com/htr001">github.com/htr001</a>.
+            I am happy to talk about course projects and agent experiments.
+          </p>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <span>© 2026 Tianrong Huang</span>
+      <span>Built by hand, published with GitHub Pages.</span>
+    </footer>
+  </div>
+</body>
+</html>
